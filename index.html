@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campfire Login</title>
+
+<style>
+    /* SMOKE */
+.smoke{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    width:18px;
+    height:18px;
+    background:rgba(200,200,200,0.6);
+    border-radius:50%;
+    opacity:0;
+    filter: blur(2px);
+}
+
+/* smoke ON only when fire is ON */
+.campfire.on .smoke{
+    animation: smokeUp 2.5s infinite;
+    opacity:1;
+}
+
+/* different timing */
+.s1{ animation-delay:0s; }
+.s2{ animation-delay:0.8s; }
+.s3{ animation-delay:1.6s; }
+
+@keyframes smokeUp{
+    0%{
+        transform:translate(-50%,0) scale(1);
+        opacity:0.6;
+    }
+    100%{
+        transform:translate(-70px,-80px) scale(2);
+        opacity:0;
+    }
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f3f4f6;
+}
+
+/* Layout */
+.container{
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+
+/* LOGIN CARD */
+.login{
+    background:white;
+    padding:30px;
+    width:300px;
+    border-radius:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.login h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login input{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.login button{
+    width:100%;
+    padding:10px;
+    background:#22c55e;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* CAMPFIRE */
+.campfire{
+    position:relative;
+    width:140px;
+    height:120px;
+}
+
+/* logs */
+.log{
+    position:absolute;
+    width:90px;
+    height:14px;
+    background:#7c2d12;
+    bottom:20px;
+    border-radius:10px;
+}
+
+.log.one{
+    transform:rotate(20deg);
+    left:10px;
+}
+
+.log.two{
+    transform:rotate(-20deg);
+    right:10px;
+}
+
+/* fire */
+.fire{
+    position:absolute;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    width:35px;
+    height:55px;
+    background:radial-gradient(circle,#fff,#facc15,#ea580c);
+    border-radius:50% 50% 50% 50%;
+    opacity:0;
+    animation:flicker 0.2s infinite;
+    box-shadow:0 0 30px 12px rgba(250,204,21,0.8);
+}
+
+/* fire ON */
+.campfire.on .fire{
+    opacity:1;
+}
+
+/* animation */
+@keyframes flicker{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.15);}
+    100%{transform:translateX(-50%) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- CAMPFIRE -->
+    <div class="campfire" id="campfire">
+        <div class="fire"></div>
+        <div class="log one"></div>
+        <div class="log two"></div>
+        <div class="campfire" id="campfire">
+    <div class="fire"></div>
+
+    <!-- 🔥 SMOKE -->
+    <div class="smoke s1"></div>
+    <div class="smoke s2"></div>
+    <div class="smoke s3"></div>
+
+    <div class="log one"></div>
+    <div class="log two"></div>
+</div>
+
+    </div>
+
+    <!-- LOGIN -->
+    <div class="login">
+        <h3>Sign in</h3>
+        <input type="text" id="username" placeholder="Username or email">
+        <input type="password" placeholder="Password">
+        <button>Sign in</button>
+    </div>
+
+</div>
+
+<script>
+const username = document.getElementById("username");
+const campfire = document.getElementById("campfire");
+
+username.addEventListener("input", () => {
+    if(username.value.trim() !== ""){
+        campfire.classList.add("on"); // 🔥 fire ON
+    }else{
+        campfire.classList.remove("on"); // ❄️ fire OFF
+    }
+});
+</script>
+
+</body>
+</html>
